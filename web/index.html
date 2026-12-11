@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acoustic Drone Detector</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Acoustic Drone Detector</h1>
+  <p class="sub">Listens for the hum of drone rotors. A 120k-parameter CNN reads one second of sound at a time,
+    entirely in your browser. Nothing you record or upload leaves your device.</p>
+  <p class="headline" id="headline"></p>
+</header>
+<main>
+  <div class="controls">
+    <button class="btn primary" id="mic">🎙️ Use microphone</button>
+    <label class="btn">📂 Upload audio<input type="file" id="file" accept="audio/*,video/*" hidden></label>
+    <button class="btn" id="stop" disabled>■ Stop</button>
+    <span class="muted" id="state">Loading model…</span>
+  </div>
+  <p class="hint">Or try a clip:
+    <span id="examples"></span>
+  </p>
+
+  <div class="panel">
+    <div class="verdict" id="verdict"><span class="dot"></span><span id="verdictText">idle</span><span class="prob" id="prob"></span></div>
+    <canvas id="spec" width="900" height="200"></canvas>
+    <canvas id="trace" width="900" height="140"></canvas>
+    <div class="axis"><span id="axisLeft"></span><span>now</span></div>
+  </div>
+
+  <h2>How it works</h2>
+  <p>Every 0.25 s the page takes the last second of audio at 16 kHz, turns it into a 64-band log-mel
+    spectrogram (the top strip), and runs the CNN on it (ONNX Runtime Web). The bottom strip is the drone
+    probability. The alarm fires when the average over the last 2 seconds crosses the threshold,
+    which was set on validation data so that about 2% of non-drone sounds alarm.</p>
+
+  <h2>Limits</h2>
+  <ul class="limits">
+    <li>The drone audio comes from one outdoor session with three drone models. A drone type or place it has never heard may be missed.</li>
+    <li>It detects presence only: one microphone can't tell direction or distance.</li>
+    <li>Laptop and phone mics roll off below ~100 Hz and apply noise suppression, which can hide a distant drone.</li>
+    <li>Sounds with a steady motor whine (some insects, power tools, small engines) are the most common false alarms. See the GitHub README for per-class numbers.</li>
+  </ul>
+  <p class="muted" id="credits"></p>
+</main>
+<script src="vendor/ort/ort.wasm.min.js"></script>
+<script src="dsp.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
