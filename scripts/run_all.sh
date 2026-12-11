@@ -6,6 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 EPOCHS=${EPOCHS:-25}
 SEEDS=${SEEDS:-"0 1 2"}
+VERSION=${VERSION:-v2}
+WORKERS=${WORKERS:-4}
 ITU_ZIP=${ITU_ZIP:-$HOME/Downloads/itu-aris-lab-acoustic-drone-dataset-v1.1.0.zip}
 
 if [ ! -d .venv ]; then python3 -m venv .venv; fi
@@ -21,17 +23,17 @@ fi
 [ -f data/cache/itu.npz ] || python scripts/prepare_data.py --esc50 data/raw/ESC-50 --itu data/raw/itu
 
 for s in $SEEDS; do
-  out=$([ "$s" = 0 ] && echo models/v1 || echo runs/seed$s)
-  name=$([ "$s" = 0 ] && echo v1 || echo seed$s)
-  python scripts/train.py --epochs "$EPOCHS" --seed "$s" --out "$out" 2>&1 | tee "logs-train-$name.txt"
+  out=$([ "$s" = 0 ] && echo "models/$VERSION" || echo "runs/$VERSION-seed$s")
+  name=$([ "$s" = 0 ] && echo "$VERSION" || echo "$VERSION-seed$s")
+  python scripts/train.py --epochs "$EPOCHS" --seed "$s" --workers "$WORKERS" --out "$out" 2>&1 | tee "logs-train-$name.txt"
   python scripts/evaluate.py --run "$out" --name "$name"
 done
-python scripts/train.py --epochs "$EPOCHS" --split-col split_temporal --out runs/temporal 2>&1 | tee logs-train-temporal.txt
-python scripts/evaluate.py --run runs/temporal --name temporal
+python scripts/train.py --epochs "$EPOCHS" --workers "$WORKERS" --split-col split_temporal --out "runs/$VERSION-temporal" 2>&1 | tee "logs-train-$VERSION-temporal.txt"
+python scripts/evaluate.py --run "runs/$VERSION-temporal" --name "$VERSION-temporal"
 python scripts/baseline.py
-python scripts/summarize.py
+VERSION=$VERSION python scripts/summarize.py
 
 python scripts/make_examples.py
-python scripts/build_web.py --run models/v1
+python scripts/build_web.py --run "models/$VERSION"
 python -m pytest -q
 echo "done: see results/SUMMARY.md"

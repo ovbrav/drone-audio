@@ -1,4 +1,4 @@
-"""A small CNN over log-mel spectrograms (about 60k parameters)."""
+"""A small CNN over log-mel spectrograms (about 120k parameters)."""
 from __future__ import annotations
 
 import torch
@@ -42,3 +42,15 @@ class DroneNet(nn.Module):
 
 def count_params(m: nn.Module) -> int:
     return sum(p.numel() for p in m.parameters())
+
+
+def load_run(run, map_location="cpu") -> tuple[DroneNet, dict]:
+    """Load a trained run directory (best.pt + config.json), ready for inference."""
+    import json
+    from pathlib import Path
+
+    run = Path(run)
+    cfg = json.loads((run / "config.json").read_text())
+    net = DroneNet(cfg["width"])
+    net.load_state_dict(torch.load(run / "best.pt", map_location=map_location))
+    return net.eval(), cfg

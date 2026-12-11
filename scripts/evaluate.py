@@ -1,6 +1,6 @@
 """Held-out evaluation. Writes results/<name>/metrics.json, plots and a markdown table.
 
-    python scripts/evaluate.py --run models/v1
+    python scripts/evaluate.py --run models/v2
 
 Everything here is on the *test* split, which training and threshold selection
 never touch:
@@ -21,10 +21,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from droneaudio.dataset import features, load_cache
 from droneaudio.esc50 import HARD
 from droneaudio.features import mix_at_snr
-from droneaudio.model import DroneNet
+from droneaudio.model import load_run
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--run", default="models/v1")
+ap.add_argument("--run", default="models/v2")
 ap.add_argument("--name", default=None)
 ap.add_argument("--cache", default="data/cache")
 ap.add_argument("--split-col", default=None, help="defaults to the column the run was trained with")
@@ -35,9 +35,7 @@ cfg = json.loads((run / "config.json").read_text())
 split_col = a.split_col or cfg["args"].get("split_col", "split")
 out = Path("results") / (a.name or run.name)
 out.mkdir(parents=True, exist_ok=True)
-model = DroneNet(cfg["width"])
-model.load_state_dict(torch.load(run / "best.pt", map_location="cpu"))
-model.eval()
+model, _ = load_run(run)
 thr = cfg["threshold"]
 
 W, meta = load_cache(a.cache)
@@ -115,6 +113,15 @@ for snr in snrs:
     curve.append({"snr_db": snr, "recall": float((predict(mixed) >= thr).mean())})
 m["recall_vs_snr"] = curve
 
+# Loudness check: the same test audio played quieter or louder must not change the verdict.
+# (Site background boosted +20 dB is "a quiet field on a hot mic"; drones at -20 dB are "far away".)
+bgw = W[te[te.category == "itu_background"].index.values]
+m["loudness"] = {
+    "site_background_false_alarms": {f"{g:+d} dB": float((predict(np.clip(bgw * 10 ** (g / 20), -1, 1)) >= thr).mean())
+                                     for g in (0, 10, 20)},
+    "drone_recall": {f"{g:+d} dB": float((predict(dw * 10 ** (g / 20)) >= thr).mean()) for g in (0, -10, -20, -30)},
+}
+
 (out / "metrics.json").write_text(json.dumps(m, indent=2))
 te.drop(columns=["order"]).to_csv(out / "predictions.csv", index=False)
 
@@ -148,4 +155,5 @@ w = m["window"]
 print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in w.items()}, indent=1))
 print("smoothed:", m["smoothed_2s"])
 print("SNR curve:", [(c["snr_db"], round(c["recall"], 3)) for c in curve])
+print("loudness:", m["loudness"])
 print("worst hard negatives:", sorted(fa.items(), key=lambda kv: -kv[1])[:5])

@@ -6,6 +6,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
   const SR = 16000, WIN = 16000, N_FFT = 512, HOP = 160, EPS = 1e-6;
+  const TARGET_DB = -20, MAX_GAIN_DB = 50; // loudness normalisation, as in features.py
   const N_FRAMES = 1 + Math.floor((WIN - N_FFT) / HOP); // 97
   const N_BINS = N_FFT / 2 + 1;
 
@@ -50,9 +51,13 @@
     const M = mel.n_mels, W = mel.data;
     const out = new Float32Array(M * N_FRAMES); // row-major (mel, frame), like numpy
     const frame = new Float64Array(N_FFT), pw = new Float64Array(N_BINS);
+    let ss = 0;
+    for (let i = 0; i < WIN; i++) ss += wave[offset + i] * wave[offset + i];
+    const rmsDb = 10 * Math.log10(ss / WIN + 1e-12);
+    const gain = Math.fround(Math.pow(10, Math.min(TARGET_DB - rmsDb, MAX_GAIN_DB) / 20));
     for (let t = 0; t < N_FRAMES; t++) {
       const s = offset + t * HOP;
-      for (let n = 0; n < N_FFT; n++) frame[n] = wave[s + n] * hann[n];
+      for (let n = 0; n < N_FFT; n++) frame[n] = Math.fround(wave[s + n] * gain) * hann[n];
       powerSpectrum(frame, pw);
       for (let m = 0; m < M; m++) {
         let acc = 0;

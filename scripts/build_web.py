@@ -1,6 +1,6 @@
 """Build the in-browser demo in web/ (static files, free to host as a Hugging Face Space).
 
-    python scripts/build_web.py --run models/v1
+    python scripts/build_web.py --run models/v2
 
 1. Exports the model to ONNX (web/model/droneaudio.onnx).
 2. Writes the mel filterbank (web/mel.json) so the browser computes the exact same features.
@@ -74,7 +74,7 @@ def write_config(run: Path, results: Path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", default="models/v1")
+    ap.add_argument("--run", default="models/v2")
     ap.add_argument("--results", default=None, help="defaults to results/<run name>")
     a = ap.parse_args(argv)
     run = ROOT / a.run

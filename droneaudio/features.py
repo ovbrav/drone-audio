@@ -18,6 +18,12 @@ N_MELS = 64
 FMIN, FMAX = 50.0, 8_000.0
 N_FRAMES = 1 + (WIN - N_FFT) // HOP   # 97
 EPS = 1e-6
+# Every window is scaled to the same loudness before features are taken, so the
+# model cannot use "loud = drone" as a shortcut. (v1 had no such step and a quiet
+# field turned up by 20 dB set it off 77% of the time.) Gain is capped so digital
+# silence is not blown up into noise.
+TARGET_DB = -20.0
+MAX_GAIN_DB = 50.0
 
 
 @functools.lru_cache(maxsize=1)
@@ -33,11 +39,18 @@ def hann() -> np.ndarray:
     return (0.5 - 0.5 * np.cos(2 * np.pi * n / N_FFT)).astype(np.float32)  # periodic Hann
 
 
+def normalise_loudness(wave: np.ndarray) -> np.ndarray:
+    """Scale each window to TARGET_DB RMS (gain capped at MAX_GAIN_DB)."""
+    gain_db = np.minimum(TARGET_DB - rms_db(wave), MAX_GAIN_DB)
+    return (wave * (10 ** (gain_db / 20))[..., None]).astype(np.float32)
+
+
 def logmel(wave: np.ndarray) -> np.ndarray:
     """wave: (..., WIN) float in [-1, 1] -> (..., N_MELS, N_FRAMES) float32."""
     wave = np.asarray(wave, dtype=np.float32)
     if wave.shape[-1] != WIN:
         raise ValueError(f"expected {WIN} samples, got {wave.shape[-1]}")
+    wave = normalise_loudness(wave)
     idx = np.arange(N_FRAMES)[:, None] * HOP + np.arange(N_FFT)[None, :]
     frames = wave[..., idx] * hann()                     # (..., T, N_FFT)
     power = np.abs(np.fft.rfft(frames, axis=-1)) ** 2    # (..., T, F)

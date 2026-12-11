@@ -9,7 +9,6 @@ Without --tracks it just prints the audio timeline (useful for any recording).
 """
 import argparse
 import csv
-import json
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -21,16 +20,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from droneaudio.features import SR, WIN, load_audio, logmel, windows
 from droneaudio.fusion import FusionConfig, timeline
-from droneaudio.model import DroneNet
+from droneaudio.model import load_run
 
 STEP = 0.5
 
 
 def audio_scores(path, run):
-    cfg = json.loads((run / "config.json").read_text())
-    net = DroneNet(cfg["width"])
-    net.load_state_dict(torch.load(run / "best.pt", map_location="cpu"))
-    net.eval()
+    net, cfg = load_run(run)
     w = windows(load_audio(str(path)), hop=int(STEP * SR))
     with torch.no_grad():
         p = torch.sigmoid(net(torch.from_numpy(logmel(w))[:, None])).numpy()
@@ -51,7 +47,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("media", help="audio or video file")
     ap.add_argument("--tracks", help="drone-tracker tracks.csv for the same video")
-    ap.add_argument("--run", default="models/v1")
+    ap.add_argument("--run", default="models/v2")
     ap.add_argument("--out", help="write the fused timeline as CSV")
     a = ap.parse_args()
     audio, thr = audio_scores(a.media, ROOT / a.run)

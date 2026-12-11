@@ -1,6 +1,6 @@
 """Train DroneNet on the cached windows.
 
-    python scripts/train.py --epochs 30 --out models/v1
+    python scripts/train.py --epochs 30 --out models/v2
 Picks the epoch with the best validation score (mean of balanced accuracy and
 recall on drones mixed into other sounds at 0 dB), then sets the alarm
 threshold on validation so that at most --max-far of non-drone windows alarm.
@@ -31,7 +31,7 @@ def seed_worker(_):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default="data/cache")
-    ap.add_argument("--out", default="models/v1")
+    ap.add_argument("--out", default="models/v2")
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--lr", type=float, default=2e-3)
@@ -115,13 +115,13 @@ def main():
               f"recall@0dB {noisy:.3f} ({time.time() - t0:.0f}s)", flush=True)
         if score > best:
             best = score
-            torch.save(model.state_dict(), out / "best.pt")
+            torch.save({k: v.detach().cpu() for k, v in model.state_dict().items()}, out / "best.pt")
 
-    model.load_state_dict(torch.load(out / "best.pt"))
+    model.load_state_dict(torch.load(out / "best.pt", map_location=a.device))
     p = predict(Xva)
     neg = np.sort(p[yva == 0])
     thr = float(max(0.5, neg[int(np.ceil((1 - a.max_far) * len(neg))) - 1])) if len(neg) else 0.5
-    cfg = {"width": a.width, "threshold": thr, "max_far_target": a.max_far, "best_val_score": best,
+    cfg = {"width": a.width, "features": "rms-normalised log-mel (v2)", "threshold": thr, "max_far_target": a.max_far, "best_val_score": best,
            "val_recall_at_threshold": float((p[yva == 1] >= thr).mean()) if yva.sum() else None,
            "val_far_at_threshold": float((p[yva == 0] >= thr).mean()), "history": history, "args": vars(a)}
     (out / "config.json").write_text(json.dumps(cfg, indent=2))
