@@ -1,0 +1,185 @@
+{
+  "threshold": 0.5121344923973083,
+  "split": "split",
+  "n_test_windows": {
+    "drone": 674,
+    "itu_background": 150,
+    "esc50": 3232
+  },
+  "window": {
+    "recall": 0.9985163204747775,
+    "precision": 0.9009370816599732,
+    "false_alarm_rate_all_negatives": 0.02188054405677114,
+    "false_alarm_rate_itu_background": 0.02,
+    "false_alarm_rate_esc50": 0.021967821782178217,
+    "roc_auc": 0.9997920567430646,
+    "pr_auc": 0.9990378408817548
+  },
+  "cpu_ms_per_window_pytorch": 1.000242767014212,
+  "false_alarm_by_class": {
+    "airplane": 0.08333333333333333,
+    "breathing": 0.029411764705882353,
+    "brushing_teeth": 0.0,
+    "can_opening": 0.0,
+    "car_horn": 0.07407407407407407,
+    "cat": 0.0,
+    "chainsaw": 0.028169014084507043,
+    "chirping_birds": 0.0,
+    "church_bells": 0.0,
+    "clapping": 0.0,
+    "clock_alarm": 0.0,
+    "clock_tick": 0.0,
+    "coughing": 0.0,
+    "cow": 0.0,
+    "crackling_fire": 0.28169014084507044,
+    "crickets": 0.0,
+    "crow": 0.0,
+    "crying_baby": 0.0,
+    "dog": 0.0,
+    "door_wood_creaks": 0.0,
+    "door_wood_knock": 0.0,
+    "drinking_sipping": 0.03389830508474576,
+    "engine": 0.125,
+    "fireworks": 0.0,
+    "footsteps": 0.0,
+    "frog": 0.013888888888888888,
+    "glass_breaking": 0.0,
+    "hand_saw": 0.0,
+    "helicopter": 0.08333333333333333,
+    "hen": 0.0,
+    "insects": 0.0,
+    "keyboard_typing": 0.0,
+    "laughing": 0.0,
+    "mouse_click": 0.046875,
+    "pig": 0.0,
+    "pouring_water": 0.0,
+    "rain": 0.041666666666666664,
+    "rooster": 0.0,
+    "sea_waves": 0.09722222222222222,
+    "sheep": 0.014084507042253521,
+    "siren": 0.0,
+    "sneezing": 0.0,
+    "snoring": 0.0,
+    "thunderstorm": 0.06944444444444445,
+    "toilet_flush": 0.0,
+    "train": 0.0,
+    "vacuum_cleaner": 0.0,
+    "washing_machine": 0.0,
+    "water_drops": 0.0,
+    "wind": 0.0
+  },
+  "smoothed_2s": {
+    "recall": 1.0,
+    "false_alarm_rate_itu_background": 0.0,
+    "false_alarm_rate_esc50": 0.02073019801980198
+  },
+  "per_flight_recall": [
+    {
+      "group": "drone_interval_01",
+      "windows": 69,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_02",
+      "windows": 37,
+      "recall": 0.973,
+      "mean_p": 0.954
+    },
+    {
+      "group": "drone_interval_04",
+      "windows": 15,
+      "recall": 1.0,
+      "mean_p": 0.997
+    },
+    {
+      "group": "drone_interval_06",
+      "windows": 63,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_12",
+      "windows": 63,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_19",
+      "windows": 97,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_24",
+      "windows": 21,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_25",
+      "windows": 91,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_27",
+      "windows": 37,
+      "recall": 1.0,
+      "mean_p": 0.979
+    },
+    {
+      "group": "drone_interval_28",
+      "windows": 181,
+      "recall": 1.0,
+      "mean_p": 0.998
+    }
+  ],
+  "recall_vs_snr": [
+    {
+      "snr_db": -20,
+      "recall": 0.19287833827893175
+    },
+    {
+      "snr_db": -15,
+      "recall": 0.33086053412462907
+    },
+    {
+      "snr_db": -10,
+      "recall": 0.5014836795252225
+    },
+    {
+      "snr_db": -5,
+      "recall": 0.6988130563798219
+    },
+    {
+      "snr_db": 0,
+      "recall": 0.8011869436201781
+    },
+    {
+      "snr_db": 5,
+      "recall": 0.9243323442136498
+    },
+    {
+      "snr_db": 10,
+      "recall": 0.9495548961424333
+    },
+    {
+      "snr_db": 20,
+      "recall": 0.9881305637982196
+    }
+  ],
+  "loudness": {
+    "site_background_false_alarms": {
+      "+0 dB": 0.02,
+      "+10 dB": 0.02666666666666667,
+      "+20 dB": 0.02
+    },
+    "drone_recall": {
+      "+0 dB": 0.9985163204747775,
+      "-10 dB": 0.9985163204747775,
+      "-20 dB": 0.9985163204747775,
+      "-30 dB": 0.9985163204747775
+    }
+  }
+}

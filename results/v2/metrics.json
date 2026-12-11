@@ -1,0 +1,185 @@
+{
+  "threshold": 0.6345459222793579,
+  "split": "split",
+  "n_test_windows": {
+    "drone": 674,
+    "itu_background": 150,
+    "esc50": 3232
+  },
+  "window": {
+    "recall": 1.0,
+    "precision": 0.9022757697456493,
+    "false_alarm_rate_all_negatives": 0.021584861028976936,
+    "false_alarm_rate_itu_background": 0.006666666666666667,
+    "false_alarm_rate_esc50": 0.022277227722772276,
+    "roc_auc": 0.9999758715630138,
+    "pr_auc": 0.9998835943066808
+  },
+  "cpu_ms_per_window_pytorch": 0.9921043817343326,
+  "false_alarm_by_class": {
+    "airplane": 0.041666666666666664,
+    "breathing": 0.014705882352941176,
+    "brushing_teeth": 0.0,
+    "can_opening": 0.0,
+    "car_horn": 0.1111111111111111,
+    "cat": 0.0,
+    "chainsaw": 0.0,
+    "chirping_birds": 0.027777777777777776,
+    "church_bells": 0.0,
+    "clapping": 0.0,
+    "clock_alarm": 0.0,
+    "clock_tick": 0.0,
+    "coughing": 0.0,
+    "cow": 0.0,
+    "crackling_fire": 0.07042253521126761,
+    "crickets": 0.0,
+    "crow": 0.05555555555555555,
+    "crying_baby": 0.0,
+    "dog": 0.0,
+    "door_wood_creaks": 0.017241379310344827,
+    "door_wood_knock": 0.0,
+    "drinking_sipping": 0.0,
+    "engine": 0.09722222222222222,
+    "fireworks": 0.0,
+    "footsteps": 0.030303030303030304,
+    "frog": 0.013888888888888888,
+    "glass_breaking": 0.0,
+    "hand_saw": 0.0,
+    "helicopter": 0.013888888888888888,
+    "hen": 0.0,
+    "insects": 0.0,
+    "keyboard_typing": 0.1,
+    "laughing": 0.0,
+    "mouse_click": 0.109375,
+    "pig": 0.0,
+    "pouring_water": 0.0,
+    "rain": 0.0,
+    "rooster": 0.0,
+    "sea_waves": 0.125,
+    "sheep": 0.0,
+    "siren": 0.0,
+    "sneezing": 0.0,
+    "snoring": 0.014925373134328358,
+    "thunderstorm": 0.041666666666666664,
+    "toilet_flush": 0.0,
+    "train": 0.06944444444444445,
+    "vacuum_cleaner": 0.0,
+    "washing_machine": 0.05555555555555555,
+    "water_drops": 0.0,
+    "wind": 0.041666666666666664
+  },
+  "smoothed_2s": {
+    "recall": 1.0,
+    "false_alarm_rate_itu_background": 0.0,
+    "false_alarm_rate_esc50": 0.01516089108910891
+  },
+  "per_flight_recall": [
+    {
+      "group": "drone_interval_01",
+      "windows": 69,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_02",
+      "windows": 37,
+      "recall": 1.0,
+      "mean_p": 0.991
+    },
+    {
+      "group": "drone_interval_04",
+      "windows": 15,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_06",
+      "windows": 63,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_12",
+      "windows": 63,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_19",
+      "windows": 97,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_24",
+      "windows": 21,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_25",
+      "windows": 91,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_27",
+      "windows": 37,
+      "recall": 1.0,
+      "mean_p": 1.0
+    },
+    {
+      "group": "drone_interval_28",
+      "windows": 181,
+      "recall": 1.0,
+      "mean_p": 1.0
+    }
+  ],
+  "recall_vs_snr": [
+    {
+      "snr_db": -20,
+      "recall": 0.22997032640949555
+    },
+    {
+      "snr_db": -15,
+      "recall": 0.3649851632047478
+    },
+    {
+      "snr_db": -10,
+      "recall": 0.543026706231454
+    },
+    {
+      "snr_db": -5,
+      "recall": 0.7388724035608308
+    },
+    {
+      "snr_db": 0,
+      "recall": 0.8991097922848664
+    },
+    {
+      "snr_db": 5,
+      "recall": 0.9703264094955489
+    },
+    {
+      "snr_db": 10,
+      "recall": 0.9866468842729971
+    },
+    {
+      "snr_db": 20,
+      "recall": 0.9970326409495549
+    }
+  ],
+  "loudness": {
+    "site_background_false_alarms": {
+      "+0 dB": 0.006666666666666667,
+      "+10 dB": 0.0,
+      "+20 dB": 0.013333333333333334
+    },
+    "drone_recall": {
+      "+0 dB": 1.0,
+      "-10 dB": 1.0,
+      "-20 dB": 1.0,
+      "-30 dB": 1.0
+    }
+  }
+}
