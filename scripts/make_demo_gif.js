@@ -27,7 +27,7 @@ const SECONDS = 31;
   await ctx.close();
   await browser.close();
   const skip = Math.max(0, (await getDuration(video)) - SECONDS).toFixed(2);
-  const filters = "fps=10,scale=760:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4";
+  const filters = "fps=8,scale=680:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=bayer:bayer_scale=4";
   execFileSync("ffmpeg", ["-y", "-ss", skip, "-i", video, "-vf", filters, "-loop", "0", OUT], { stdio: "inherit" });
   console.log("wrote", OUT, (fs.statSync(OUT).size / 1e6).toFixed(1), "MB");
 })();
