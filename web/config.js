@@ -1,9 +1,9 @@
 window.DRONE_CONFIG = {
-  "threshold": 0.6227197647094727,
+  "threshold": 0.5,
   "headline": {
-    "recall": 0.9718100890207715,
-    "far_esc50": 0.008353960396039604,
-    "far_site": 0.44
+    "recall": 1.0,
+    "far_esc50": 0.01051980198019802,
+    "far_site": 0.02666666666666667
   },
   "examples": [
     {
