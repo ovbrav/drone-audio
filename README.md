@@ -97,13 +97,23 @@ the temporal split, a baseline, evaluation and the demo build) finishes in about
 
 ## Run it
 
+Just the browser demo, with the trained model in this repo (Python 3.10+, no dataset needed):
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[export]"
+python scripts/build_web.py        # exports the model and downloads ONNX Runtime Web
+python -m http.server -d web 8000  # open http://localhost:8000
+```
+
+Everything from scratch:
+
 ```bash
 # data: ITU ARIS drone set (CC BY 4.0) from Zenodo -> ~/Downloads, ESC-50 is cloned automatically
 #   https://doi.org/10.5281/zenodo.22682338
 bash scripts/run_all.sh            # venv, data prep, train, evaluate, summary, demo build, tests
 
-python -m http.server -d web 8000  # open http://localhost:8000
-python scripts/fuse.py clip.mp4 --tracks ../drone-tracker/out/clip/tracks.csv   # mic + camera fusion
+python scripts/fuse.py clip.mp4 --tracks ../drone-tracker/runs/clip/tracks.csv   # mic + camera fusion
 ```
 
 Individual steps: `scripts/prepare_data.py`, `train.py`, `evaluate.py`, `baseline.py`,

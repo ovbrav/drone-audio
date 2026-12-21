@@ -6,3 +6,4 @@ runs/
 web/vendor/
 web/model/
 logs-*.txt
+*.egg-info/
