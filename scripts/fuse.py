@@ -1,7 +1,7 @@
 """Fuse the acoustic detector with drone-tracker output for one video.
 
     # 1. camera: run ovbrav/drone-tracker on the video (writes tracks.csv)
-    (cd ../drone-tracker && python -m dronetrack run clip.mp4)   # -> runs/clip/tracks.csv
+    (cd ../drone-tracker && python -m dronetrack run /path/to/clip.mp4)   # -> runs/clip/tracks.csv
     # 2. microphone: score the video's own soundtrack with this repo's model
     python scripts/fuse.py clip.mp4 --tracks ../drone-tracker/runs/clip/tracks.csv --out results/fusion/clip.csv
 

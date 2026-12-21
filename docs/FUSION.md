@@ -43,9 +43,9 @@ On top of the number, each time step gets a status an operator can act on:
 
 ```bash
 # camera side (in the drone-tracker repo)
-python -m dronetrack run clip.mp4 --out-dir out/clip
+(cd ../drone-tracker && python -m dronetrack run /path/to/clip.mp4)   # writes runs/clip/
 # ears + fusion (in this repo): scores the video's own soundtrack
-python scripts/fuse.py clip.mp4 --tracks ../drone-tracker/out/clip/tracks.csv --out results/fusion/clip.csv
+python scripts/fuse.py clip.mp4 --tracks ../drone-tracker/runs/clip/tracks.csv --out results/fusion/clip.csv
 ```
 
 ## Honest limits
